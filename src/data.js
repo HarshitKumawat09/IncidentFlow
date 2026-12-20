@@ -1,8 +1,8 @@
 import {change} from './incident.js'
 import {stages} from './workflow.js'
 
-export const demo=location.protocol==='file:'||location.search==='?demo'
-function examples(){
+export const demo=globalThis.location?.protocol==='file:'||globalThis.location?.search==='?demo'
+export function examples(){
   const rows=[
     ['Payment gateway timeout','Checkout API','Critical','Aarav Shah',18,1,'Customers see a timeout when confirming card payments.'],
     ['Elevated latency on product search','Search','High','Meera Rao',52,2,'Search requests take over two seconds at peak load.'],

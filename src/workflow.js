@@ -7,7 +7,7 @@ export function overdue(item, now=Date.now()){
   return !item.resolvedAt && deadline(item) <= now
 }
 export function duration(ms){
-  const m=Math.ceil(Math.abs(ms)/60000)
+  const m=ms < 0 ? Math.floor(-ms/60000) : Math.ceil(ms/60000)
   return m>=60 ? Math.floor(m/60)+'h '+m%60+'m' : m+'m'
 }
 export function validate(body,current){
@@ -24,3 +24,4 @@ export function validate(body,current){
   if(body?.status==='Resolved' && !body.note?.trim?.()) errors.push('Add a resolution note.')
   return errors
 }
+

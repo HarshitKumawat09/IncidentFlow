@@ -1,13 +1,12 @@
 import React,{useState,useEffect} from 'react'
-import {createRoot} from 'react-dom/client'
 import {demo,request} from './data.js'
 import {overdue,deadline,stages,targets,duration} from './workflow.js'
 import Editor from './Editor.jsx'
 
-function App(){
-  const [items,setItems]=useState([])
+export default function App({initialItems}){
+  const [items,setItems]=useState(initialItems||[])
   const [error,setError]=useState('')
-  const [loading,setLoading]=useState(true)
+  const [loading,setLoading]=useState(!initialItems)
   const [edit,setEdit]=useState(null)
   const [query,setQuery]=useState('')
   const [priority,setPriority]=useState('')
@@ -82,4 +81,3 @@ function App(){
     {notice&&<aside role="status">{notice}</aside>}
   </>
 }
-createRoot(document.getElementById('root')).render(<App/>)

@@ -6,7 +6,7 @@
   "scripts":{
     "build":"node build.js",
     "start":"node --env-file-if-exists=.env server/index.js",
-    "test":"node --test server/test.js",
+    "test":"node --test server/test.js server/render.test.js",
     "test:db":"node --env-file-if-exists=.env --test server/database.test.js"
   },
   "dependencies":{

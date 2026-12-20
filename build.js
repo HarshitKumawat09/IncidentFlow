@@ -2,7 +2,7 @@ import { build } from 'esbuild'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 
 const bundle=await build({
-  entryPoints:['src/main.jsx'],bundle:true,write:false,minify:true,
+  entryPoints:['src/browser.jsx'],bundle:true,write:false,minify:true,
   define:{'process.env.NODE_ENV':'"production"'}
 })
 const style=await readFile('src/style.css','utf8')
