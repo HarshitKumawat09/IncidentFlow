@@ -1,19 +1,22 @@
 {
-  "name":"incidentflow",
-  "version":"1.0.0",
-  "private":true,
-  "type":"module",
-  "scripts":{
-    "build":"node build.js",
-    "start":"node --env-file-if-exists=.env server/index.js",
-    "test":"node --test server/test.js server/render.test.js",
-    "test:db":"node --env-file-if-exists=.env --test server/database.test.js"
+  "name": "incidentflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test server/test.js server/render.test.js",
+    "test:db": "node --env-file-if-exists=.env --test server/database.test.js",
+    "db": "node server/local-db.js"
   },
-  "dependencies":{
-    "express":"^4.21.2",
-    "mongodb":"^6.17.0",
-    "react":"^19.2.0",
-    "react-dom":"^19.2.0"
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.17.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
-  "devDependencies":{"esbuild":"0.25.12"}
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
 }
