@@ -16,7 +16,7 @@ Download [demo.html](docs/demo.html) and open it in a browser. It includes the R
 Use Node.js 22.11+ and MongoDB Community Server 8 or a MongoDB connection string with a database name. Run commands from the repository root.
 
 ```sh
-npm install
+npm ci
 npm run build
 npm test
 ```
@@ -63,20 +63,26 @@ Example POST body
 }
 ```
 
-## Tests and limitations
+## Testing
 
-Six automated checks passed with `npm test` equivalent Node test commands. They cover input validation, SLA boundaries, lifecycle rules, stale edits, Express responses with a simulated collection and React rendering. The rendering test caught an extra minute in overdue durations. Elapsed overdue minutes now round down.
+- `npm test` runs 14 checks covering validation, SLA calculations, React rendering, version conflicts and HTTP error handling. Express tests use a simulated collection to exercise failures deterministically.
+- `npm run test:db` starts a temporary HTTP server against a real MongoDB collection with a unique name. Two simultaneous edits must return one success and one conflict. The test checks the saved history and deletion, then drops its collection. Use a development database with collection creation and deletion permissions.
+- `npm run demo` rebuilds the client and refreshes the checked-in interactive demo.
 
-The separate database test passed against local MongoDB 8.0.4. It creates a temporary collection, sends real HTTP requests, checks that only one of two competing edits succeeds and verifies deletion. It needs permission to create and drop that temporary collection.
+### Manual checks
 
-This is a local single-workspace tool. Owners are text labels. There is no authentication, paging or push notification service. Keep the API on localhost. Browser interaction and a clean install from the npm registry still need verification. The development build used locally available packages.
+Open the same incident in two tabs. Save a change in the first and submit the older form in the second. The second should offer to reload the list. Copy any unsaved notes before confirming. Try a blank resolution note and check that the incident remains in Monitoring.
 
-## AI development experience
+## Code0 development experience
 
-Codex assisted with implementation, tests and documentation. Code0 activities are pending. The following are planned checks, not completed usage claims.
+I used the CodeZero VS Code extension with OpenRouter for three reviews. Codex assisted with implementation, independent checks against the source and test execution.
 
-| Task | Code0 contribution | Independent verification | Outcome |
-| --- | --- | --- | --- |
-| Review lifecycle validation | Pending | Try skipping Monitoring and resolving without a note | Pending |
-| Review concurrent edits | Pending | Run the database test and inspect the 200 and 409 responses | Pending |
-| Review SLA time display | Pending | Compare the overdue row to its report time and test the deadline boundary | Pending |
+| Activity | Code0 feedback | Verification and outcome |
+| --- | --- | --- |
+| API errors and editor recovery | The client dropped HTTP status codes and the editor offered no recovery action. | Traced the error through src/data.js and src/Editor.jsx. The server already suggested a refresh. The client now retains the status and offers a confirmed reload on HTTP 409. Server failures and database errors return distinct, sanitised messages. |
+| MongoDB and server startup | Review the version checks, startup diagnostics and HTTP listen failures. | Checked the createdAt index against the sort and tested two competing writes. Kept the conditional version check. Added startup stage and error code reporting, plus bounded HTTP shutdown. Starting a second server on the same port produced EADDRINUSE and exited with code 1. |
+| Validation and SLA tests | Missing versions looked like stale edits, late resolutions were hard to identify, and malformed requests lacked coverage. | Reproduced the original 409 for a missing version. Added tests for 400 versus 409, invalid DELETE versions, malformed JSON and oversized requests. Resolved rows now show on-time or late outcomes without adding closed incidents to the active overdue count. |
+
+## Limitations
+
+This is a local single-workspace tool. Owners are text labels. There is no authentication, pagination or push notification service. Keep the API on localhost. Changes made in other tabs appear after refresh. The offline demo resets on reload. Automated rendering checks cover the dashboard and locked editor. A manual browser walkthrough remains outstanding.

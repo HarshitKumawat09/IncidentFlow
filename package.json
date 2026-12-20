@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
+    "demo": "node build.js --demo",
     "start": "node --env-file-if-exists=.env server/index.js",
     "test": "node --test server/test.js server/render.test.js",
     "test:db": "node --env-file-if-exists=.env --test server/database.test.js",
@@ -12,7 +13,7 @@
   },
   "dependencies": {
     "express": "^4.21.2",
-    "mongodb": "^6.17.0",
+    "mongodb": "^7.10.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
